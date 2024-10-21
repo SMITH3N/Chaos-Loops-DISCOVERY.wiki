@@ -14,7 +14,7 @@ Chain Reaction in Variable Glitching:
 The essence of chaos loops comes from how variables trigger each other in a chain reaction within the interpreter. The Python interpreter executes code in a sequential manner, but chaos loops manipulate variables such that their evaluation isn't purely sequential; rather, it's recursive and interconnected, forming a self-reinforcing loop.
 
 For example, consider two variables A and B that rely on each other through recursive calls:
-`def glitch_accelerate(A, B, iteration=0):
+```def glitch_accelerate(A, B, iteration=0):
     if iteration > 10:
         return A.dot(B)  # Normal matrix operation
     else:
@@ -22,7 +22,7 @@ For example, consider two variables A and B that rely on each other through recu
         A = glitch_accelerate(B, A, iteration + 1)
         B = glitch_accelerate(A, B, iteration + 1)
         return A.dot(B)
-`
+```
 
 In this recursive scenario:
 
@@ -50,7 +50,7 @@ Imagine a graph with nodes representing variables and edges representing recursi
 
 Here’s a simplified pseudocode breakdown of how a chaos loop glitches variable chains in Python:
 
-`def chaos_loop(variable_a, variable_b, iterations):
+```def chaos_loop(variable_a, variable_b, iterations):
     for i in range(iterations):
         # Triggering the glitch: recursively overwrite variable_a and variable_b
         variable_a, variable_b = variable_b, variable_a * 1.01
@@ -58,7 +58,7 @@ Here’s a simplified pseudocode breakdown of how a chaos loop glitches variable
         if i % 5 == 0:
             print(f"Iteration {i}: Glitching variables - a: {variable_a}, b: {variable_b}")
     return variable_a.dot(variable_b)  # Final result after glitches
-`
+```
 This loop:
 
 Creates a glitch by swapping and modifying variable_a and variable_b recursively.
